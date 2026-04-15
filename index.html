@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نصائح تفاعلية</title><style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg,#6a11cb,#2575fc);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        flex-direction:column;
+        margin:0;
+        color:white;
+        overflow:hidden;
+    }
+
+    /* عنوان موج البحر */
+    h1{
+        font-size:28px;
+        margin-bottom:20px;
+        text-align:center;
+        display:inline-block;
+        animation: waveText 3s ease-in-out infinite;
+    }
+
+    @keyframes waveText{
+        0%{transform: translateY(0px) rotate(-1deg);}
+        25%{transform: translateY(-6px) rotate(1deg);}
+        50%{transform: translateY(0px) rotate(-1deg);}
+        75%{transform: translateY(6px) rotate(1deg);}
+        100%{transform: translateY(0px) rotate(-1deg);}
+    }
+
+    button{
+        padding:18px 30px;
+        font-size:20px;
+        border:none;
+        background: #ffcc00;
+        color:black;
+        border-radius:15px;
+        cursor:pointer;
+        transition:0.2s;
+        box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    button:hover{ transform: scale(1.08); }
+    button:active{ transform: scale(0.95); }
+
+    #text{
+        margin-top:25px;
+        font-size:22px;
+        max-width:380px;
+        text-align:center;
+        animation: fade 0.5s ease-in-out;
+        line-height:1.8;
+    }
+
+    @keyframes fade{
+        from{opacity:0; transform: translateY(10px);}
+        to{opacity:1; transform: translateY(0);}
+    }
+
+    .bubble{
+        position:absolute;
+        width:20px;
+        height:20px;
+        background:rgba(255,255,255,0.3);
+        border-radius:50%;
+        animation: rise 6s infinite;
+        bottom:-50px;
+    }
+
+    @keyframes rise{
+        0%{transform: translateY(0) scale(1); opacity:1;}
+        100%{transform: translateY(-100vh) scale(0.5); opacity:0;}
+    }
+
+</style></head>
+<body><h1>🌊 نصائح تتجدد يومياً لحياة أفضل 🌿</h1><button onclick="showAdvice()">اضغط للحصول على نصيحة ✨</button>
+
+<div id="text">اضغط على الزر 👆</div><script>
+const advice = [
+`<b>النصيحة الأولى:</b><br>
+لا تمس النساء اللواتي لم يحللن لك<br>
+قال رسول الله ﷺ: لأن يُطعن أحدكم بمخيط من حديد في رأسه خير له من أن يمس امرأة لا تحل له`,
+
+`<b>النصيحة الثانية: الصلاة</b><br>
+حافظ على الصلاة فهي عمود الدين<br>
+قال الله تعالى:<br>
+"إن الصلاة كانت على المؤمنين كتابًا موقوتًا" (النساء: 103)<br>
+"وأقيموا الصلاة وآتوا الزكاة" (البقرة: 43)`,
+
+`<b>النصيحة الثالثة: عدم العنصرية</b><br>
+لا تكن عنصريًا ولا تفرق بين الناس<br>
+قال رسول الله ﷺ في خطبة الوداع:<br>
+"يا أيها الناس، إن ربكم واحد، وإن أباكم واحد، لا فضل لعربي على عجمي ولا لعجمي على عربي إلا بالتقوى"
+`
+];
+
+let index = 0;
+
+function playSound(){
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "square";
+    osc.frequency.value = 1000;
+
+    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.08);
+}
+
+function showAdvice(){
+    playSound();
+
+    const text = document.getElementById("text");
+    text.innerHTML = advice[index];
+
+    index = (index + 1) % advice.length;
+
+    text.style.animation = "none";
+    void text.offsetWidth;
+    text.style.animation = "fade 0.5s ease-in-out";
+}
+
+function createBubble(){
+    const bubble = document.createElement("div");
+    bubble.classList.add("bubble");
+    bubble.style.left = Math.random()*100 + "vw";
+    bubble.style.animationDuration = (3 + Math.random()*5) + "s";
+    document.body.appendChild(bubble);
+
+    setTimeout(()=> bubble.remove(), 6000);
+}
+
+setInterval(createBubble, 500);
+</script></body>
+</html>
